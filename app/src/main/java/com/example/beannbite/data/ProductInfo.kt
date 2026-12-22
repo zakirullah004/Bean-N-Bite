@@ -1,0 +1,95 @@
+package com.example.beannbite.data
+
+import com.example.beannbite.model.Product
+
+/** Main ingredients, taken from each product's description. Not a complete allergen list. */
+private val madeWith = mapOf(
+    "1" to "Dark roast espresso",
+    "2" to "Espresso, Steamed milk, Milk foam",
+    "3" to "Espresso, Steamed milk, Milk foam",
+    "4" to "Espresso, Condensed milk, Textured milk",
+    "5" to "Espresso, Hot water",
+    "6" to "Espresso, Chocolate syrup, Steamed milk",
+    "7" to "Belgian chocolate, Steamed milk, Mini marshmallows",
+    "8" to "Espresso, Steamed milk, Vanilla syrup, Caramel drizzle",
+    "9" to "Double ristretto, Microfoamed milk, Hazelnut",
+    "10" to "Espresso, Textured milk, Madagascar vanilla",
+    "11" to "Espresso, Cold milk, Ice",
+    "12" to "Espresso, Condensed milk, Cold milk, Crushed ice",
+    "13" to "Espresso, Cold milk, Chocolate syrup, Ice",
+    "14" to "Coffee steeped for 24 hours, Cold water",
+    "15" to "Espresso, Vanilla milk, Caramel drizzle, Ice",
+    "16" to "Cold brew coffee, Nitrogen",
+    "17" to "Black tea",
+    "18" to "Green tea, Jasmine blossom",
+    "19" to "Gunpowder green tea, Fresh spearmint",
+    "20" to "Chamomile flowers, Wild honey",
+    "21" to "Jasmine green tea, Peach purée, Ice",
+    "22" to "Belgian chocolate, Milk, Whipped cream",
+    "23" to "Strawberries, Oreo cookies, Vanilla ice cream",
+    "24" to "Brownie chunks, Caramel ice cream, Sea salt",
+    "25" to "Lotus Biscoff spread, Biscuit crumbs, Milk",
+    "26" to "Vanilla bean ice cream",
+    "27" to "Mango, Passion fruit, Greek yogurt",
+    "28" to "Strawberries, Blueberries, Blackberries, Pomegranate juice",
+    "29" to "Avocado, Baby spinach, Banana, Almond milk, Honey",
+    "30" to "Banana, Peanut butter, Oats, Oat milk",
+    "31" to "Chocolate cake, Molten chocolate",
+    "32" to "Red velvet sponge, Cream cheese frosting",
+    "33" to "Sponge cake, Three sweet milks, Vanilla cream",
+    "34" to "Caramel sponge, Biscoff buttercream, Crushed cookies",
+    "35" to "Butter sponge, Lemon juice, Sugar glaze",
+    "36" to "Cream cheese filling, Graham cracker crust",
+    "37" to "Baked cheesecake, Wild blueberry compote",
+    "38" to "Cheesecake, Nutella hazelnut spread",
+    "39" to "Baked cheesecake, Caramelized pecans, Golden syrup",
+    "40" to "Vanilla sponge, Buttercream",
+    "41" to "Chocolate sponge, Chocolate ganache, Fudge frosting",
+    "42" to "Red velvet sponge, Cream cheese frosting",
+    "43" to "Caramel sponge, Salted caramel, Gold flakes",
+    "44" to "Yeast dough, Sugar glaze",
+    "45" to "Soft dough, Nutella, Sugar",
+    "46" to "Donut, Strawberry icing, Sugar sprinkles",
+    "47" to "Donut, Bavarian custard, Dark chocolate icing",
+    "48" to "Chocolate, Roasted walnuts",
+    "49" to "Dark chocolate, Nutella",
+    "50" to "Butterscotch, Salted caramel",
+    "51" to "Cookie dough, Semi-sweet chocolate chunks",
+    "52" to "Red velvet dough, White chocolate chips",
+    "53" to "Cookie dough, Biscoff spread, Biscuit",
+    "54" to "Oats, Raisins, Cinnamon",
+    "55" to "Wild blueberries, Streusel topping",
+    "56" to "Chocolate batter, Chocolate chips",
+    "57" to "Banana, Toasted walnuts",
+    "58" to "French butter pastry",
+    "59" to "Butter pastry, Almond frangipane, Sliced almonds",
+    "60" to "Butter pastry, Nutella",
+    "61" to "Flaky pastry, Spiced apple, Vanilla custard glaze",
+    "62" to "Flaky pastry, Dark chocolate",
+    "63" to "Soft dough, Saigon cinnamon, Cream cheese icing",
+    "64" to "Pearl sugar waffle, Maple syrup, Fresh berries",
+    "65" to "Waffle, Nutella, Fresh banana",
+    "66" to "Buttermilk pancakes, Whipped butter, Maple syrup",
+    "67" to "Pancakes, Mixed berry compote, Powdered sugar",
+    "68" to "Gelato: Belgian chocolate or pistachio or Madagascar vanilla",
+    "69" to "Vanilla gelato, Hot espresso",
+    "70" to "Chicken, Fried egg, Cheese, Greens, Toasted bread",
+    "71" to "Smoked chicken, Mozzarella, Sun-dried pesto, Sourdough",
+    "72" to "Egg salad, Avocado, Brioche bun",
+    "73" to "Fried chicken fillet, Spicy mayo, Lettuce, Cheese, Brioche bun",
+    "74" to "Beef patty, Melted cheddar, Caramelized onions, House sauce",
+    "75" to "San Marzano tomato sauce, Mozzarella, Basil",
+    "76" to "French fries, Cheddar sauce, Jalapeños",
+    "77" to "Grilled chicken, Lettuce, Garlic mayo, Cheese, Tortilla",
+    "78" to "Puff pastry, Jalapeños, Melted cheddar"
+)
+
+fun Product.ingredients(): List<String> = madeWith[id]?.split(", ").orEmpty()
+
+/** How a drink or dessert is served, or null for food where it goes without saying. */
+fun Product.servedAs(): String? = when {
+    id == "21" || category == "Iced Drinks" -> "Over ice"
+    category in listOf("Coffee", "Hot Drinks", "Tea") -> "Hot"
+    category in listOf("Milkshakes", "Smoothies", "Ice Cream") -> "Cold"
+    else -> null
+}
